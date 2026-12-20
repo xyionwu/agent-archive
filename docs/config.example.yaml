@@ -1,0 +1,14 @@
+version: 1
+backends:
+  sandbox:
+    type: local
+    root: ~/archive-fixture/store
+routes:
+  - root: ~/archive-fixture/work
+    backend: sandbox
+    allow_archive: true
+    allow_evict: false
+    required_verified_copies: 1
+    verification: full_readback_sha256
+defaults:
+  max_staging_bytes: 2147483648
